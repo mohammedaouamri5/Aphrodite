@@ -19,8 +19,10 @@ Singleton {
             { id: "launcher",  name: Translation.tr("Launcher"),  icon: "apps",           file: "LauncherConfig.qml" },
             { id: "services",  name: Translation.tr("Services"),  icon: "settings",       file: "ServicesConfig.qml" },
         ];
-        if (WM.compositor === "hyprland")
+        if (WM.compositor === "hyprland") {
+            list.push({ id: "shortcuts", name: Translation.tr("Shortcuts"), icon: "keyboard", file: "ShortcutsConfig.qml" });
             list.push({ id: "hyprland", name: Translation.tr("Hyprland"), icon: "select_window_2", file: "HyprlandConfig.qml" });
+        }
         if (WM.compositor === "niri")
             list.push({ id: "niri", name: Translation.tr("Niri"), icon: "select_window_2", file: "NiriConfig.qml" });
         list.push({ id: "about", name: Translation.tr("About"), icon: "info", file: "About.qml" });

@@ -15,8 +15,10 @@ import Quickshell.Hyprland
 Singleton {
     id: root
     property string keybindParserPath: FileUtils.trimFileProtocol(`${Directories.scriptPath}/hyprland/get_keybinds.py`)
-    property string defaultKeybindConfigPath: FileUtils.trimFileProtocol(`${Directories.config}/hypr/hyprland/keybinds.lua`)
-    property string userKeybindConfigPath: FileUtils.trimFileProtocol(`${Directories.config}/hypr/custom/keybinds.lua`)
+    // Aphrodite owns the keybind sources. The user links these files into
+    // ~/.config/hypr when they want Hyprland to consume them.
+    property string defaultKeybindConfigPath: FileUtils.trimFileProtocol(`${Directories.shellConfig}/hypr/hyprland/keybinds.lua`)
+    property string userKeybindConfigPath: FileUtils.trimFileProtocol(`${Directories.shellConfig}/hypr/custom/keybinds.lua`)
     property var defaultKeybinds: {"children": []}
     property var userKeybinds: {"children": []}
     property var keybinds: ({

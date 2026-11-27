@@ -3,12 +3,17 @@ import argparse
 import re
 import os
 import json
+import sys
+from pathlib import Path
 from typing import Dict, List, Optional
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
+from aphrodite_env import root  # noqa: E402
 
 HIDE_MARKERS = ["[hidden]", "# [hidden]"]
 
 parser = argparse.ArgumentParser(description='Hyprland Lua keybind reader')
-parser.add_argument('--path', type=str, default="$HOME/.config/hypr/hyprland/keybinds.lua")
+parser.add_argument('--path', type=str, default=str(root() / "hypr/hyprland/keybinds.lua"))
 args = parser.parse_args()
 
 content_lines = []

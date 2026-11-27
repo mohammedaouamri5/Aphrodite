@@ -18,6 +18,7 @@ in this file.
 | gsettings `org.gnome.desktop.interface` | `system-appearance.sh` | GTK/Qt interface settings |
 | `~/.config/Kvantum/Colloid/`, `~/.config/Kvantum/MaterialAdw/` | `kvantum/materialQT.sh`, `adwsvg*.py`, `changeAdwColors.py` | Kvantum theme generation (input SVG/colors live in `scripts/kvantum/`) |
 | `~/.config/hypr/custom/`, `hypridle.conf`, `hyprland/shellOverrides/*.lua`, `monitors.lua`, `hyprland/keybinds.lua` | `hyprland/*.py` | Compositor state controlled from Settings |
+| `Aphrodite/hypr/custom/keybinds.lua` (user links it to `~/.config/hypr/custom/keybinds.lua`) | `hyprland/shortcuts.py` | Generated keybind override from Settings → Shortcuts; no writes outside Aphrodite |
 | `~/.config/matugen/config.toml` and `templates/kde/kde-material-you-colors-wrapper.sh` | matugen (read/executed by `colors/switchwall.sh`, `named_scheme.py`) | Color generation template |
 | `~/.config/easyeffects/output/` or `~/.local/share/easyeffects/output/` | `eq/equalizer.sh` | Equalizer presets (auto-detected version) |
 | `~/.config/Code*/User/settings.json`, `Cursor`, `VSCodium`, `Antigravity` | `colors/code/material-code-set-color.sh` | Editor accent color |

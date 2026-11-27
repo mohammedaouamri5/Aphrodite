@@ -386,7 +386,7 @@ ContentPage {
 
                     StyledText {
                         Layout.fillWidth: true
-                        text: "qs -c end4-pC ipc call launcher toggle"
+                        text: "qs -c Aphrodite ipc call launcher toggle"
                         color: Appearance.colors.colOnLayer1
                         font.family: Appearance.font.family.monospace
                         font.pixelSize: Appearance.font.pixelSize.small
@@ -397,7 +397,7 @@ ContentPage {
                         text: "content_copy"
                         implicitWidth: 32
                         implicitHeight: 32
-                        onClicked: Quickshell.clipboardText = "qs -c end4-pC ipc call launcher toggle"
+                        onClicked: Quickshell.clipboardText = "qs -c Aphrodite ipc call launcher toggle"
                     }
                 }
             }

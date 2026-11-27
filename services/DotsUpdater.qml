@@ -30,7 +30,7 @@ Singleton {
 
             killall qs 2>/dev/null || true
             sleep 0.5
-            setsid qs -c end4-pC >/tmp/qs.log 2>&1 < /dev/null &
+            setsid qs -c Aphrodite >/tmp/qs.log 2>&1 < /dev/null &
             disown
 
             rm -rf "$DIR/end4-pC-old"

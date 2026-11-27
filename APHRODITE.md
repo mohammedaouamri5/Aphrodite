@@ -13,6 +13,7 @@ installed from the AUR (see [packages.txt](packages.txt)).
 | `config.json` | The single settings file. The Settings UI reads and writes only this file (`modules/common/Config.qml` → `Directories.shellConfigPath`). |
 | `settings.json` | Dots-updater settings (repo path, refresh, notifications). |
 | `config-impulse/` | User data: presets, schemes, custom actions, AI prompts, generated translations, `installed_*` manifests. |
+| `hypr/` | Canonical Hyprland keybind sources and the generated `custom/keybinds.lua` override. See [docs/shortcuts.md](docs/shortcuts.md). |
 | `scripts/` | Every helper invoked by the QML services and the settings UI. |
 | `scripts/lib/aphrodite-env.sh` | Shell path resolver — source it instead of hardcoding config paths. |
 | `scripts/lib/aphrodite_env.py` | Python equivalent of the resolver. |
@@ -62,14 +63,21 @@ templates for:
 These steps edit files **outside** this directory and are deliberately not
 automated here:
 
-1. In `~/.config/hypr/hyprland/variables.lua`, set
-   `hl.env("qsConfig", "Aphrodite")`.
-2. Regenerate the baked keybinds (`variables.lua.bake`, `keybinds.lua.bake`)
-   with the dotfiles bake script so `qsConfig` is expanded with the new name.
-3. Optionally export `APHRODITE_ROOT` from `hyprland/env.lua` if you want to
-   relocate the config away from `~/.config/quickshell/Aphrodite`.
-4. Restart the shell: `killall qs quickshell; qs -c Aphrodite &`
-   (or the existing Ctrl+Super+R keybind, which uses `$qsConfig`).
+Aphrodite never writes these files for you. Link the files you want Hyprland to
+consume, following [docs/shortcuts.md](docs/shortcuts.md):
+
+```bash
+ROOT="$HOME/.config/quickshell/Aphrodite"
+ln -sfn "$ROOT/hypr/hyprland/keybinds.lua" "$HOME/.config/hypr/hyprland/keybinds.lua"
+ln -sfn "$ROOT/hypr/hyprland/variables.lua" "$HOME/.config/hypr/hyprland/variables.lua"
+ln -sfn "$ROOT/hypr/hyprland/lib/init.lua"  "$HOME/.config/hypr/hyprland/lib/init.lua"
+ln -sfn "$ROOT/hypr/custom/variables.lua"  "$HOME/.config/hypr/custom/variables.lua"
+ln -sfn "$ROOT/hypr/custom/keybinds.lua"   "$HOME/.config/hypr/custom/keybinds.lua"
+```
+
+Then restart the shell: `killall qs quickshell; qs -c Aphrodite &`, and reload
+Hyprland (`hyprctl reload`) so it reads the linked Lua files. The copied
+`variables.lua` already sets `qsConfig` to `Aphrodite`.
 
 ### Verification checklist
 
@@ -78,7 +86,7 @@ automated here:
 - Changing a wallpaper updates GTK CSS, xsettingsd and Hyprland colors.
 - Loading/saving a preset writes to `config-impulse/presets`.
 - Custom schemes and actions are listed in Settings and the launcher.
-- Keybinds still work after the bake refresh.
+- Keybinds still work after linking `Aphrodite/hypr/` and pressing Apply in Settings → Shortcuts.
 
 Keep `end4-pC` untouched as the rollback config until all checks pass.
 
