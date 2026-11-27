@@ -47,6 +47,16 @@ fixed absolute path.
 4. Add or update the translation key in `translations/en_US.json`; other
    catalogs may stay untranslated.
 
+## Developer docs
+
+Want to add your own widget, service or settings control? Start at
+[docs/README.md](docs/README.md). It has step-by-step guides and copy-paste
+templates for:
+
+- a desktop widget that sits on top of the wallpaper,
+- a singleton service backed by JSON / timers / commands,
+- a settings page or a single new control.
+
 ## Switching the live session to Aphrodite
 
 These steps edit files **outside** this directory and are deliberately not
