@@ -1,0 +1,40 @@
+import QtQuick
+import qs
+import qs.services
+import qs.modules.common
+import qs.modules.common.widgets
+import qs.modules.common.functions
+
+RippleButton {
+    id: root
+    property color contentColor: Appearance.colors.colOnLayer0
+    property bool contentColorOverridden: false
+    property bool vertical: Config.options.bar.vertical
+    property bool isMaterial: Config.options.bar.cornerStyle === 3 || Config.options.bar.cornerStyle === 4
+
+    implicitWidth: 22
+    implicitHeight: 22
+
+    buttonRadius: Appearance.rounding.full
+    colBackground: isMaterial ? Appearance.colors.colPrimaryContainer : "transparent"
+    colBackgroundHover: isMaterial ? Appearance.colors.colPrimaryContainerHover : Appearance.colors.colLayer1Hover
+    colRipple: isMaterial ? Appearance.colors.colLayer1Active : Appearance.colors.colLayer1Active
+    colBackgroundToggled: "transparent"
+    colBackgroundToggledHover: Appearance.colors.colSecondaryContainerHover
+    colRippleToggled: Appearance.colors.colSecondaryContainerActive
+    toggled: Config.options.launcher.enable ? GlobalStates.launcherOpen : GlobalStates.overviewOpen
+
+    onPressed: {
+        if (Config.options.launcher.enable)
+            LauncherController.toggle();
+        else
+            GlobalStates.overviewOpen = !GlobalStates.overviewOpen;
+    }
+
+    MaterialSymbol {
+        anchors.centerIn: parent
+        iconSize: 18
+        text: Config.options.launcher.enable ? "apps" : "search"
+        color: root.contentColor
+    }
+}
