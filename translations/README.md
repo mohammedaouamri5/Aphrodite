@@ -13,13 +13,13 @@ File names are locale codes (`es_MX.json`, `zh_CN.json`, `pt_BR.json`...). Any f
 
 ## Three ways to translate
 
-**1. Let Gemini do it (fastest).** Settings > General > Language > type a locale code such as `fr_FR` > *Generate*. It needs a Gemini API key, takes about 2 minutes, and saves the result to `~/.config/illogical-impulse/translations/`, so it survives updates. You can edit that file by hand afterwards.
+**1. Let Gemini do it (fastest).** Settings > General > Language > type a locale code such as `fr_FR` > *Generate*. It needs a Gemini API key, takes about 2 minutes, and saves the result to `~/.config/quickshell/Aphrodite/config-impulse/translations/`, so it survives updates. You can edit that file by hand afterwards.
 
 **2. Translate by hand.**
 ```bash
 cp en_US.json fr_FR.json      # then translate the values, keep the keys untouched
 ```
-Put your file in `~/.config/illogical-impulse/translations/` to keep it private, or here to contribute it back.
+Put your file in `~/.config/quickshell/Aphrodite/config-impulse/translations/` to keep it private, or here to contribute it back.
 
 **3. Use the maintenance tools** to find what is missing or outdated:
 ```bash

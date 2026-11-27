@@ -431,7 +431,7 @@
   "Set the system prompt for the model.": "Model için sistem komutunu ayarlayın.",
   "Done": "Tamamlandı",
   "Focus": "Odaklan",
-  "Open the shell config file.\nIf the button doesn't work or doesn't open in your favorite editor,\nyou can manually open ~/.config/illogical-impulse/config.json": "Shell yapılandırma dosyasını açın.\nDüğme çalışmıyorsa veya favori düzenleyicinizde açılmıyorsa,\n~/.config/illogical-impulse/config.json dosyasını manuel olarak açabilirsiniz",
+  "Open the shell config file.\nIf the button doesn't work or doesn't open in your favorite editor,\nyou can manually open ~/.config/illogical-impulse/config.json": "Shell yapılandırma dosyasını açın.\nDüğme çalışmıyorsa veya favori düzenleyicinizde açılmıyorsa,\n~/.config/quickshell/Aphrodite/config.json dosyasını manuel olarak açabilirsiniz",
   "View Markdown source": "Markdown kaynağını görüntüle",
   "Border": "Kenarlık",
   "Temperature set to %1": "Sıcaklık %1 olarak ayarlandı",

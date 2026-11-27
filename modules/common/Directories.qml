@@ -31,8 +31,11 @@ Singleton {
     property string booruDownloadsNsfw: FileUtils.trimFileProtocol(Directories.pictures + "/homework/🌶️")
     property string latexOutput: FileUtils.trimFileProtocol(`${Directories.cache}/media/latex`)
     // Aphrodite: all user config lives inside this shell's own directory.
-    // Derived from shellPath("") so nothing is hardcoded and the fork stays movable.
-    property string shellConfig: FileUtils.trimFileProtocol(Quickshell.shellPath(""))
+    // APHRODITE_ROOT can override it; otherwise fall back to the shell path
+    // so nothing is hardcoded and the config stays movable.
+    property string shellConfig: FileUtils.trimFileProtocol(
+        Quickshell.env("APHRODITE_ROOT") || Quickshell.shellPath("")
+    )
     property string userConfig: `${Directories.shellConfig}/config-impulse`
     property string shellConfigName: "config.json"
     property string shellConfigPath: `${Directories.shellConfig}/${Directories.shellConfigName}`

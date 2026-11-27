@@ -17,11 +17,13 @@
 set -u
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
+# shellcheck source=../lib/aphrodite-env.sh
+source "$SCRIPT_DIR/../lib/aphrodite-env.sh"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 
-SHELL_CONFIG="${ICON_MANAGER_CONFIG:-$CONFIG_HOME/illogical-impulse/config.json}"
+SHELL_CONFIG="${ICON_MANAGER_CONFIG:-$APHRODITE_CONFIG_FILE}"
 KMYC_CONFIG="${ICON_MANAGER_KMYC_CONFIG:-$CONFIG_HOME/kde-material-you-colors/config.conf}"
 ICONS_DIR="${ICON_MANAGER_ICONS_DIR:-$DATA_HOME/icons}"
 STATE_DIR="${ICON_MANAGER_STATE_DIR:-$STATE_HOME/quickshell/user/generated/icons}"

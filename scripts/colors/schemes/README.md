@@ -1,7 +1,7 @@
 # Custom color schemes
 
 A color scheme is one JSON file. Built-in ones live in this folder; yours go in
-`~/.config/illogical-impulse/schemes/` (a file there with the same name as a built-in one replaces it).
+`~/.config/quickshell/Aphrodite/config-impulse/schemes/` (a file there with the same name as a built-in one replaces it).
 
 The easiest way: **Settings > Interface > Color Schemes > Add scheme**, pick your `.json` and it is validated and installed.
 Or copy [`_template.json`](_template.json), edit it and drop it into the folder above, then press **Reload**.

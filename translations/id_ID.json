@@ -431,7 +431,7 @@
   "Set the system prompt for the model.": "Atur prompt sistem untuk model.",
   "Done": "Selesai",
   "Focus": "Fokus",
-  "Open the shell config file.\nIf the button doesn't work or doesn't open in your favorite editor,\nyou can manually open ~/.config/illogical-impulse/config.json": "Buka file konfigurasi shell.\nJika tombol tidak berfungsi atau tidak terbuka di editor favorit Anda,\nAnda dapat membuka ~/.config/illogical-impulse/config.json secara manual",
+  "Open the shell config file.\nIf the button doesn't work or doesn't open in your favorite editor,\nyou can manually open ~/.config/illogical-impulse/config.json": "Buka file konfigurasi shell.\nJika tombol tidak berfungsi atau tidak terbuka di editor favorit Anda,\nAnda dapat membuka ~/.config/quickshell/Aphrodite/config.json secara manual",
   "View Markdown source": "Lihat sumber Markdown",
   "Border": "Bingkai",
   "Temperature set to %1": "Temperatur diatur ke %1",

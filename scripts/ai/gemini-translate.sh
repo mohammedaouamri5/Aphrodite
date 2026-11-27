@@ -7,13 +7,14 @@ fi
 
 # Variables
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=../lib/aphrodite-env.sh
+source "$SCRIPT_DIR/../lib/aphrodite-env.sh"
 # shellcheck source=../lib/config.sh
 source "$SCRIPT_DIR/../lib/config.sh"
-XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-SHELL_CONFIG_DIR="$XDG_CONFIG_HOME/illogical-impulse"
-SHELL_CONFIG_FILE="${SHELL_CONFIG_DIR}/config.json"
-TRANSLATIONS_DIR="${SCRIPT_DIR}/../../translations"
-TRANSLATIONS_TARGET_DIR="${SHELL_CONFIG_DIR}/translations"
+SHELL_CONFIG_DIR="$APHRODITE_ROOT"
+SHELL_CONFIG_FILE="$APHRODITE_CONFIG_FILE"
+TRANSLATIONS_DIR="$APHRODITE_ROOT/translations"
+TRANSLATIONS_TARGET_DIR="$APHRODITE_USER_DIR/translations"
 SOURCE_LOCALE="en_US"
 NOTIFICATION_APP_NAME="Shell"
 TARGET_LOCALE="$1"

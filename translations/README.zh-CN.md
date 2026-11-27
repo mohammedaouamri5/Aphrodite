@@ -13,13 +13,13 @@
 
 ## 三种翻译方式
 
-**1. 让 Gemini 自动翻译（最快）。** 设置 > 常规 > 语言 > 输入区域代码（如 `fr_FR`）> *Generate*。需要 Gemini API 密钥，大约 2 分钟，结果保存到 `~/.config/illogical-impulse/translations/`，更新时不会丢失。之后可以手动修改。
+**1. 让 Gemini 自动翻译（最快）。** 设置 > 常规 > 语言 > 输入区域代码（如 `fr_FR`）> *Generate*。需要 Gemini API 密钥，大约 2 分钟，结果保存到 `~/.config/quickshell/Aphrodite/config-impulse/translations/`，更新时不会丢失。之后可以手动修改。
 
 **2. 手动翻译。**
 ```bash
 cp en_US.json fr_FR.json      # 然后翻译值，保持键不变
 ```
-放在 `~/.config/illogical-impulse/translations/` 中仅自己使用，放在此处则可贡献回项目。
+放在 `~/.config/quickshell/Aphrodite/config-impulse/translations/` 中仅自己使用，放在此处则可贡献回项目。
 
 **3. 使用维护工具**查看缺失或过时的条目：
 ```bash

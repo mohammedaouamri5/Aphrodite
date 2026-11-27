@@ -4,9 +4,13 @@ import os
 import subprocess
 import sys
 import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
+from aphrodite_env import config_file
 
 LOCK_FILE = "/tmp/qs-autostart.lock"
-CONFIG_FILE = os.path.join(os.environ["HOME"], ".config", "illogical-impulse", "config.json")
+CONFIG_FILE = str(config_file())
 force = "--force" in sys.argv
 
 

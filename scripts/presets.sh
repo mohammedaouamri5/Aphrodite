@@ -8,12 +8,14 @@
 #   presets.sh --export-zip <name>
 #   presets.sh --import-zip <zip_path>
 
-CONFIG_DIR="$HOME/.config/illogical-impulse"
-CONFIG_FILE="$CONFIG_DIR/config.json"
-LOCAL_PRESETS_DIR="$CONFIG_DIR/presets"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib/aphrodite-env.sh
+source "$SCRIPT_DIR/lib/aphrodite-env.sh"
+CONFIG_DIR="$APHRODITE_ROOT"
+CONFIG_FILE="$APHRODITE_CONFIG_FILE"
+LOCAL_PRESETS_DIR="$APHRODITE_USER_DIR/presets"
 ONLINE_PRESETS_DIR="$HOME/.cache/quickshell/presets"
 IMPORTED_PRESETS_DIR="$HOME/.cache/quickshell/presets_imported"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SWITCHWALL="$SCRIPT_DIR/colors/switchwall.sh"
 # shellcheck source=lib/config.sh
 source "$SCRIPT_DIR/lib/config.sh"

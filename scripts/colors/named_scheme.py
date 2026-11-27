@@ -6,8 +6,11 @@ import sys
 import tomllib
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
+from aphrodite_env import schemes_dir
+
 SCHEMES_DIR = Path(__file__).resolve().parent / "schemes"
-USER_SCHEMES_DIR = Path.home() / ".config/illogical-impulse/schemes"
+USER_SCHEMES_DIR = schemes_dir()
 
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 SURFACE_KEYS = [

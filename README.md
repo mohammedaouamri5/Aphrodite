@@ -15,6 +15,13 @@ Customized and maintained by **pctrade**
 
 ---
 
+> **Aphrodite** is this fork's unified source of truth: settings, scripts, user
+> data and assets all live in this directory. See [APHRODITE.md](APHRODITE.md)
+> for the layout and [outputs-map.md](outputs-map.md) for the external files
+> the scripts still write to.
+
+---
+
 ## 🎬 Showcase
 
 <p align="center">

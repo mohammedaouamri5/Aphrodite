@@ -420,7 +420,7 @@
   "Break": "休憩",
   "Your package manager is running": "パッケージマネージャーが実行中です",
   "API key is set\nChange with /key YOUR_API_KEY": "APIキーが設定済み\n/key YOUR_API_KEYで変更できます",
-  "Open the shell config file.\nIf the button doesn't work or doesn't open in your favorite editor,\nyou can manually open ~/.config/illogical-impulse/config.json": "シェルの設定ファイルを開きます。\nボタンが機能しない、または任意のエディタで開かない場合は、\n~/.config/illogical-impulse/config.json を手動で開いてください",
+  "Open the shell config file.\nIf the button doesn't work or doesn't open in your favorite editor,\nyou can manually open ~/.config/illogical-impulse/config.json": "シェルの設定ファイルを開きます。\nボタンが機能しない、または任意のエディタで開かない場合は、\n~/.config/quickshell/Aphrodite/config.json を手動で開いてください",
   "CPU usage": "CPU使用率",
   "Swap usage": "スワップ使用量",
   "Usage: %1save CHAT_NAME": "使用法: %1save チャット名",

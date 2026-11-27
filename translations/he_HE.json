@@ -263,7 +263,7 @@
   "Sidebars": "סרגלים צדדיים",
   "Stopwatch": "סטופר",
   "Distro": "הפצה",
-  "Open the shell config file.\nIf the button doesn't work or doesn't open in your favorite editor,\nyou can manually open ~/.config/illogical-impulse/config.json": "פתח את קובץ הקונפיג של ה-shell.\nאם הכפתור לא עובד או לא נפתח בעורך המועדף עליך, תוכל לפתוח ידנית את ~/.config/illogical-impulse/config.json",
+  "Open the shell config file.\nIf the button doesn't work or doesn't open in your favorite editor,\nyou can manually open ~/.config/illogical-impulse/config.json": "פתח את קובץ הקונפיג של ה-shell.\nאם הכפתור לא עובד או לא נפתח בעורך המועדף עליך, תוכל לפתוח ידנית את ~/.config/quickshell/Aphrodite/config.json",
   "🌿 Long break: %1 minutes": "🌿 הפסקה ארוכה: %1 דקות",
   "Max allowed increase": "העלייה המרבית המותרת",
   "Conflicts with the shell's system tray implementation": "מתנגש עם מימוש מגש המערכת של ה-shell",

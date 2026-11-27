@@ -1,7 +1,7 @@
 # 自定义配色方案
 
 一个配色方案就是一个 JSON 文件。内置方案位于本目录，你自己的方案放在
-`~/.config/illogical-impulse/schemes/`（同名文件会覆盖内置方案）。
+`~/.config/quickshell/Aphrodite/config-impulse/schemes/`（同名文件会覆盖内置方案）。
 
 最简单的方式：**设置 > 界面 > 配色方案 > 添加方案**，选择你的 `.json` 文件，会自动校验并安装。
 也可以复制 [`_template.json`](_template.json)，修改后放入上述目录，再点击 **重新加载**。

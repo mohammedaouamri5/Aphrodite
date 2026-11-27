@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-CONFIG_FILE="$HOME/.config/illogical-impulse/config.json"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=../lib/aphrodite-env.sh
+source "$SCRIPT_DIR/../lib/aphrodite-env.sh"
+CONFIG_FILE="$APHRODITE_CONFIG_FILE"
 JSON_PATH=".screenRecord.savePath"
 CUSTOM_PATH=$(jq -r "$JSON_PATH" "$CONFIG_FILE" 2>/dev/null)
 RECORDING_DIR=""

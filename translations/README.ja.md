@@ -13,13 +13,13 @@
 
 ## 翻訳の 3 つの方法
 
-**1. Gemini に任せる（最速）。** 設定 > 一般 > 言語 > `fr_FR` のようなロケールコードを入力 > *Generate*。Gemini の API キーが必要で、約 2 分かかり、結果は `~/.config/illogical-impulse/translations/` に保存されるのでアップデートで消えません。あとから手で編集できます。
+**1. Gemini に任せる（最速）。** 設定 > 一般 > 言語 > `fr_FR` のようなロケールコードを入力 > *Generate*。Gemini の API キーが必要で、約 2 分かかり、結果は `~/.config/quickshell/Aphrodite/config-impulse/translations/` に保存されるのでアップデートで消えません。あとから手で編集できます。
 
 **2. 手で翻訳する。**
 ```bash
 cp en_US.json fr_FR.json      # 値を翻訳し、キーはそのままにする
 ```
-自分用なら `~/.config/illogical-impulse/translations/` に、プロジェクトに貢献するならここに置きます。
+自分用なら `~/.config/quickshell/Aphrodite/config-impulse/translations/` に、プロジェクトに貢献するならここに置きます。
 
 **3. メンテナンスツールで** 不足や古い項目を確認します：
 ```bash
