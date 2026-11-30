@@ -13,7 +13,7 @@ installed from the AUR (see [packages.txt](packages.txt)).
 | `config.json` | The single settings file. The Settings UI reads and writes only this file (`modules/common/Config.qml` → `Directories.shellConfigPath`). |
 | `settings.json` | Dots-updater settings (repo path, refresh, notifications). |
 | `config-impulse/` | User data: presets, schemes, custom actions, AI prompts, generated translations, `installed_*` manifests. |
-| `hypr/` | Canonical Hyprland keybind sources and the generated `custom/keybinds.lua` override. See [docs/shortcuts.md](docs/shortcuts.md). |
+| `hypr/` | Complete Hyprland config tree, including canonical keybind sources and the generated `custom/keybinds.lua` override. Link the whole directory as `~/.config/hypr`. See [docs/shortcuts.md](docs/shortcuts.md). |
 | `scripts/` | Every helper invoked by the QML services and the settings UI. |
 | `scripts/lib/aphrodite-env.sh` | Shell path resolver — source it instead of hardcoding config paths. |
 | `scripts/lib/aphrodite_env.py` | Python equivalent of the resolver. |
@@ -63,17 +63,21 @@ templates for:
 These steps edit files **outside** this directory and are deliberately not
 automated here:
 
-Aphrodite never writes these files for you. Link the files you want Hyprland to
-consume, following [docs/shortcuts.md](docs/shortcuts.md):
+Aphrodite never writes these files for you. Make `~/.config/hypr` one dynamic
+link to `Aphrodite/hypr/`, following [docs/shortcuts.md](docs/shortcuts.md):
 
 ```bash
 ROOT="$HOME/.config/quickshell/Aphrodite"
-ln -sfn "$ROOT/hypr/hyprland/keybinds.lua" "$HOME/.config/hypr/hyprland/keybinds.lua"
-ln -sfn "$ROOT/hypr/hyprland/variables.lua" "$HOME/.config/hypr/hyprland/variables.lua"
-ln -sfn "$ROOT/hypr/hyprland/lib/init.lua"  "$HOME/.config/hypr/hyprland/lib/init.lua"
-ln -sfn "$ROOT/hypr/custom/variables.lua"  "$HOME/.config/hypr/custom/variables.lua"
-ln -sfn "$ROOT/hypr/custom/keybinds.lua"   "$HOME/.config/hypr/custom/keybinds.lua"
+
+if [ -e "$HOME/.config/hypr" ] && [ ! -L "$HOME/.config/hypr" ]; then
+    mv "$HOME/.config/hypr" "$HOME/.config/hypr.backup.$(date +%s)"
+fi
+
+ln -sfnT "$ROOT/hypr" "$HOME/.config/hypr"
 ```
+
+`-T` makes `ln` replace the directory itself instead of creating
+`~/.config/hypr/hypr`.
 
 Then restart the shell: `killall qs quickshell; qs -c Aphrodite &`, and reload
 Hyprland (`hyprctl reload`) so it reads the linked Lua files. The copied

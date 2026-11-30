@@ -36,7 +36,7 @@ ContentPage {
         NoticeBox {
             Layout.fillWidth: true
             materialIcon: "link"
-            text: Translation.tr("Shortcuts are edited inside Aphrodite. Apply writes only to Aphrodite/hypr/custom/keybinds.lua; link that file from ~/.config/hypr/custom/keybinds.lua to make Hyprland use it.")
+            text: Translation.tr("Shortcuts are edited inside Aphrodite. Apply writes only to Aphrodite/hypr/custom/keybinds.lua. Link the whole Aphrodite/hypr directory as ~/.config/hypr to make Hyprland use it.")
                 + "\n\n" + HyprShortcuts.generatedPath
 
             RippleButtonWithIcon {
@@ -51,7 +51,11 @@ ContentPage {
             RippleButtonWithIcon {
                 materialIcon: "content_copy"
                 mainText: Translation.tr("Copy link command")
-                onClicked: Quickshell.clipboardText = `ln -sfn "${HyprShortcuts.generatedPath}" "$HOME/.config/hypr/custom/keybinds.lua"`
+                onClicked: Quickshell.clipboardText = `ROOT="$HOME/.config/quickshell/Aphrodite"
+if [ -e "$HOME/.config/hypr" ] && [ ! -L "$HOME/.config/hypr" ]; then
+    mv "$HOME/.config/hypr" "$HOME/.config/hypr.backup.$(date +%s)"
+fi
+ln -sfnT "$ROOT/hypr" "$HOME/.config/hypr"`
                 colBackground: ColorUtils.transparentize(Appearance.colors.colPrimaryContainer)
                 colBackgroundHover: Appearance.colors.colPrimaryContainerHover
                 colRipple: Appearance.colors.colPrimaryContainerActive

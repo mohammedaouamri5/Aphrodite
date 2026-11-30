@@ -1284,5 +1284,6 @@
   "Shortcut model is invalid. Use Refresh to rebuild it.": "Shortcut model is invalid. Use Refresh to rebuild it.",
   "Could not refresh shortcuts. See the shell log.": "Could not refresh shortcuts. See the shell log.",
   "Shortcuts written inside Aphrodite.": "Shortcuts written inside Aphrodite.",
-  "Could not write shortcuts. See the shell log.": "Could not write shortcuts. See the shell log."
+  "Could not write shortcuts. See the shell log.": "Could not write shortcuts. See the shell log.",
+  "Shortcuts are edited inside Aphrodite. Apply writes only to Aphrodite/hypr/custom/keybinds.lua. Link the whole Aphrodite/hypr directory as ~/.config/hypr to make Hyprland use it.": "Shortcuts are edited inside Aphrodite. Apply writes only to Aphrodite/hypr/custom/keybinds.lua. Link the whole Aphrodite/hypr directory as ~/.config/hypr to make Hyprland use it."
 }

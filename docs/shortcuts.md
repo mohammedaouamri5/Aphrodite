@@ -1,13 +1,15 @@
 # Edit Hyprland shortcuts from Aphrodite Settings
 
 Shortcuts are now owned by Aphrodite. Nothing in this flow edits files outside
-`~/.config/quickshell/Aphrodite/` — you decide which Hyprland paths should be
-symlinks into it.
+`~/.config/quickshell/Aphrodite/` — you make `~/.config/hypr` a single symlink
+into `Aphrodite/hypr/`.
 
 ## Files
 
 | Path | Role |
 |---|---|
+| `Aphrodite/hypr/` | Complete Hyprland config tree that `~/.config/hypr` should point to. |
+| `Aphrodite/hypr/hyprland.lua` | Entry point. It already requires `custom.keybinds` after the defaults. |
 | `Aphrodite/hypr/hyprland/keybinds.lua` | Canonical default binds. Edit here for permanent default changes. |
 | `Aphrodite/hypr/hyprland/variables.lua` | Variables used by binds. `qsConfig` is set to `Aphrodite`. |
 | `Aphrodite/hypr/hyprland/lib/init.lua` | Lua helpers required by the binds. |
@@ -32,29 +34,33 @@ Open Settings → **Shortcuts** (only shown when Hyprland is the active composit
   manually later.
 
 Changes are stored in `config-impulse/hypr/shortcuts.json` immediately. They do
-not affect Hyprland until you press Apply **and** Hyprland is reading the
-generated file through your symlink.
+not affect Hyprland until you press Apply **and** `~/.config/hypr` is a symlink
+to `Aphrodite/hypr/`.
 
-## Link Hyprland to Aphrodite (do this yourself)
+## Link the whole Hyprland directory (do this yourself)
 
-Back up your current files first, then create the links:
+Back up/rename the real directory first, then create one dynamic link:
 
 ```bash
 ROOT="$HOME/.config/quickshell/Aphrodite"
 
-ln -sfn "$ROOT/hypr/hyprland/keybinds.lua" "$HOME/.config/hypr/hyprland/keybinds.lua"
-ln -sfn "$ROOT/hypr/hyprland/variables.lua" "$HOME/.config/hypr/hyprland/variables.lua"
-ln -sfn "$ROOT/hypr/hyprland/lib/init.lua"  "$HOME/.config/hypr/hyprland/lib/init.lua"
-ln -sfn "$ROOT/hypr/custom/variables.lua"  "$HOME/.config/hypr/custom/variables.lua"
-ln -sfn "$ROOT/hypr/custom/keybinds.lua"   "$HOME/.config/hypr/custom/keybinds.lua"
+if [ -e "$HOME/.config/hypr" ] && [ ! -L "$HOME/.config/hypr" ]; then
+    mv "$HOME/.config/hypr" "$HOME/.config/hypr.backup.$(date +%s)"
+fi
+
+ln -sfnT "$ROOT/hypr" "$HOME/.config/hypr"
 ```
 
-If a path is managed by a dotfiles tool, convert that path to a symlink in your
-dotfiles repo instead of running `ln` directly.
+`-T` is required: without it, `ln -sfn` would create `~/.config/hypr/hypr`
+instead of replacing the directory itself.
+
+If `~/.config/hypr` is managed by a dotfiles tool, make that path a symlink in
+your dotfiles repo instead of running `ln` directly.
 
 After linking, press Apply in the Shortcuts page (or run `hyprctl reload`).
 QuickShell’s cheatsheet/launcher keybind search also reads the Aphrodite files,
-so renamed shortcuts appear there after the reload event.
+so renamed shortcuts appear there after the reload event. Existing scripts that
+write to `~/.config/hypr/...` now write through this symlink into Aphrodite.
 
 ## How apply works
 
