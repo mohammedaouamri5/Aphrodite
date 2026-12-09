@@ -279,6 +279,7 @@ Singleton {
                     property real blurRadius: 32
                     property bool shadow: true
                     property list<string> menuHidden: []
+                    // BEGIN GENERATED BACKGROUND WIDGETS
                     property JsonObject clock: JsonObject {
                         property bool enable: true
                         property bool showOnlyWhenLocked: false
@@ -483,6 +484,7 @@ Singleton {
                         property string alignment: "center" // "left", "center", "right"
                         property bool shadow: true
                     }
+                    // END GENERATED BACKGROUND WIDGETS
                 }
                 property JsonObject liveWallpaper: JsonObject {
                     property bool pauseOnBattery: false // Pause as soon as the charger is out

@@ -72,13 +72,21 @@
     "helper": {
       "description": "Optional helper binary. verify-compatibility checks it exists and is executable.",
       "anyOf": [
-        { "type": "null" },
+        {
+          "type": "null"
+        },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["name", "path"],
+          "required": [
+            "name",
+            "path"
+          ],
           "properties": {
-            "name": { "type": "string", "minLength": 1 },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
             "path": {
               "type": "string",
               "minLength": 1,
@@ -96,14 +104,86 @@
       "type": "object",
       "description": "Config schema/defaults. Generated into Config.qml and config.json. Must include enable, placementStrategy, x, y, z.",
       "minProperties": 1,
-      "additionalProperties": { "$ref": "#/$defs/configProperty" },
-      "required": ["enable", "placementStrategy", "x", "y", "z"],
+      "additionalProperties": {
+        "$ref": "#/$defs/configProperty"
+      },
+      "required": [
+        "enable",
+        "placementStrategy",
+        "x",
+        "y",
+        "z"
+      ],
       "properties": {
-        "enable": { "$ref": "#/$defs/configProperty" },
-        "placementStrategy": { "$ref": "#/$defs/configProperty" },
-        "x": { "$ref": "#/$defs/configProperty" },
-        "y": { "$ref": "#/$defs/configProperty" },
-        "z": { "$ref": "#/$defs/configProperty" }
+        "enable": {
+          "$ref": "#/$defs/configProperty"
+        },
+        "placementStrategy": {
+          "$ref": "#/$defs/configProperty"
+        },
+        "x": {
+          "$ref": "#/$defs/configProperty"
+        },
+        "y": {
+          "$ref": "#/$defs/configProperty"
+        },
+        "z": {
+          "$ref": "#/$defs/configProperty"
+        }
+      }
+    },
+    "component": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9_]*$",
+      "description": "QML component type name (defaults to entry filename without .qml)."
+    },
+    "directory": {
+      "type": "string",
+      "pattern": "^[a-z][a-zA-Z0-9_-]*$",
+      "description": "Widget source directory under modules/ii/background/widgets/ (defaults to key for installed widgets)."
+    },
+    "qmlPath": {
+      "type": "string",
+      "description": "Repo-root-relative path to the entry QML file (used for built-ins when source lives outside the installed folder)."
+    },
+    "alwaysOnLock": {
+      "type": "boolean",
+      "default": false,
+      "description": "If true, widget is also shown on lock screen context per loader rules."
+    },
+    "loader": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Loader wiring hints used by widgets.sh to generate WidgetsLoader.qml.",
+      "properties": {
+        "alwaysOnLock": {
+          "type": "boolean",
+          "default": false
+        },
+        "needsWallpaperItem": {
+          "type": "boolean",
+          "default": true
+        },
+        "needsWallpaperSafetyTriggered": {
+          "type": "boolean",
+          "default": false
+        },
+        "extraProps": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "onRequestReset": {
+          "type": "boolean",
+          "default": false,
+          "description": "Wire requestReset -> reload (used by media)."
+        }
       }
     }
   },
@@ -111,11 +191,22 @@
     "configProperty": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "default"],
+      "required": [
+        "type",
+        "default"
+      ],
       "properties": {
         "type": {
           "type": "string",
-          "enum": ["bool", "string", "int", "real", "list<string>", "list<var>", "object"]
+          "enum": [
+            "bool",
+            "string",
+            "int",
+            "real",
+            "list<string>",
+            "list<var>",
+            "object"
+          ]
         },
         "default": {
           "description": "Default value. For type=object this is ignored; use properties."
@@ -123,19 +214,36 @@
         "properties": {
           "type": "object",
           "description": "Nested properties when type=object.",
-          "additionalProperties": { "$ref": "#/$defs/configProperty" }
+          "additionalProperties": {
+            "$ref": "#/$defs/configProperty"
+          }
         },
-        "description": { "type": "string" },
+        "description": {
+          "type": "string"
+        },
         "options": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "Optional enum of allowed string values (documentation/validation hint)."
         }
       },
       "allOf": [
         {
-          "if": { "properties": { "type": { "const": "object" } } },
-          "then": { "required": ["type", "properties"] }
+          "if": {
+            "properties": {
+              "type": {
+                "const": "object"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "type",
+              "properties"
+            ]
+          }
         }
       ]
     }
