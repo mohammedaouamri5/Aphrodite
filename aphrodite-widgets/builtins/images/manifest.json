@@ -1,0 +1,44 @@
+{
+  "key": "images",
+  "name": "Image Converter",
+  "icon": "photo_library",
+  "version": "1.0.0",
+  "author": "Aphrodite",
+  "description": "Image converter widget.",
+  "minShellVersion": "1.0.0",
+  "entry": "ImageConverterWidget.qml",
+  "component": "ImageConverterWidget",
+  "directory": "images",
+  "qmlPath": "modules/ii/background/widgets/images/ImageConverterWidget.qml",
+  "category": "built-in",
+  "builtIn": true,
+  "showInMenu": true,
+  "helper": null,
+  "config": {
+    "enable": {
+      "type": "bool",
+      "default": false
+    },
+    "placementStrategy": {
+      "type": "string",
+      "default": "free",
+      "options": [
+        "free",
+        "leastBusy",
+        "mostBusy"
+      ]
+    },
+    "x": {
+      "type": "real",
+      "default": 400
+    },
+    "y": {
+      "type": "real",
+      "default": 100
+    },
+    "z": {
+      "type": "real",
+      "default": 0
+    }
+  }
+}

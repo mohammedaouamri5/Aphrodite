@@ -1,0 +1,82 @@
+{
+  "key": "visualizer",
+  "name": "Visualizer",
+  "icon": "graphic_eq",
+  "version": "1.0.0",
+  "author": "Aphrodite",
+  "description": "Audio visualizer widget.",
+  "minShellVersion": "1.0.0",
+  "entry": "VisualizerWidget.qml",
+  "component": "VisualizerWidget",
+  "directory": "visualizer",
+  "qmlPath": "modules/ii/background/widgets/visualizer/VisualizerWidget.qml",
+  "category": "built-in",
+  "builtIn": true,
+  "showInMenu": true,
+  "helper": null,
+  "config": {
+    "enable": {
+      "type": "bool",
+      "default": false
+    },
+    "placementStrategy": {
+      "type": "string",
+      "default": "free",
+      "options": [
+        "free",
+        "leastBusy",
+        "mostBusy"
+      ]
+    },
+    "x": {
+      "type": "real",
+      "default": 0
+    },
+    "y": {
+      "type": "real",
+      "default": 0
+    },
+    "z": {
+      "type": "real",
+      "default": -1000
+    },
+    "style": {
+      "type": "string",
+      "default": "bars",
+      "options": [
+        "bars",
+        "mirror",
+        "aurora",
+        "ring",
+        "dots"
+      ]
+    },
+    "colorSource": {
+      "type": "string",
+      "default": "theme",
+      "options": [
+        "theme",
+        "cover"
+      ]
+    },
+    "sensitivity": {
+      "type": "real",
+      "default": 1
+    },
+    "height": {
+      "type": "int",
+      "default": 260
+    },
+    "ringSize": {
+      "type": "int",
+      "default": 380
+    }
+  },
+  "loader": {
+    "needsWallpaperItem": false,
+    "extraProps": {
+      "showSelectionBorder": false,
+      "pinnedBottom": true
+    }
+  }
+}

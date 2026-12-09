@@ -1,0 +1,67 @@
+{
+  "key": "media",
+  "name": "Media",
+  "icon": "music_note",
+  "version": "1.0.0",
+  "author": "Aphrodite",
+  "description": "Desktop media player widget.",
+  "minShellVersion": "1.0.0",
+  "entry": "MediaWidget.qml",
+  "component": "MediaWidget",
+  "directory": "media",
+  "qmlPath": "modules/ii/background/widgets/media/MediaWidget.qml",
+  "category": "built-in",
+  "builtIn": true,
+  "showInMenu": true,
+  "helper": null,
+  "config": {
+    "enable": {
+      "type": "bool",
+      "default": false
+    },
+    "showControls": {
+      "type": "bool",
+      "default": true
+    },
+    "showLyrics": {
+      "type": "bool",
+      "default": false
+    },
+    "showTitles": {
+      "type": "bool",
+      "default": true
+    },
+    "backgroundShape": {
+      "type": "string",
+      "default": "Cookie4Sided"
+    },
+    "placementStrategy": {
+      "type": "string",
+      "default": "free",
+      "options": [
+        "free",
+        "leastBusy",
+        "mostBusy"
+      ]
+    },
+    "x": {
+      "type": "real",
+      "default": 800
+    },
+    "y": {
+      "type": "real",
+      "default": 500
+    },
+    "z": {
+      "type": "real",
+      "default": 0
+    },
+    "sizeMode": {
+      "type": "string",
+      "default": "1x3"
+    }
+  },
+  "loader": {
+    "onRequestReset": true
+  }
+}

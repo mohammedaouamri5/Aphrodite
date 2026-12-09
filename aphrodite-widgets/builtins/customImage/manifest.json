@@ -1,0 +1,56 @@
+{
+  "key": "customImage",
+  "name": "Custom Image",
+  "icon": "image",
+  "version": "1.0.0",
+  "author": "Aphrodite",
+  "description": "Custom image widget.",
+  "minShellVersion": "1.0.0",
+  "entry": "CustomImage.qml",
+  "component": "CustomImage",
+  "directory": "images",
+  "qmlPath": "modules/ii/background/widgets/images/CustomImage.qml",
+  "category": "built-in",
+  "builtIn": true,
+  "showInMenu": true,
+  "helper": null,
+  "config": {
+    "enable": {
+      "type": "bool",
+      "default": false
+    },
+    "placementStrategy": {
+      "type": "string",
+      "default": "free",
+      "options": [
+        "free",
+        "leastBusy",
+        "mostBusy"
+      ]
+    },
+    "x": {
+      "type": "real",
+      "default": 400
+    },
+    "y": {
+      "type": "real",
+      "default": 100
+    },
+    "z": {
+      "type": "real",
+      "default": 0
+    },
+    "path": {
+      "type": "string",
+      "default": ""
+    },
+    "shape": {
+      "type": "string",
+      "default": "Cookie4Sided"
+    },
+    "size": {
+      "type": "real",
+      "default": 200
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "key": "customText",
+  "name": "Custom Text",
+  "icon": "text_fields",
+  "version": "1.0.0",
+  "author": "Aphrodite",
+  "description": "Custom text widget.",
+  "minShellVersion": "1.0.0",
+  "entry": "CustomTextWidget.qml",
+  "component": "CustomTextWidget",
+  "directory": "customtext",
+  "qmlPath": "modules/ii/background/widgets/customtext/CustomTextWidget.qml",
+  "category": "built-in",
+  "builtIn": true,
+  "showInMenu": true,
+  "helper": null,
+  "config": {
+    "enable": {
+      "type": "bool",
+      "default": false
+    },
+    "placementStrategy": {
+      "type": "string",
+      "default": "free",
+      "options": [
+        "free",
+        "leastBusy",
+        "mostBusy"
+      ]
+    },
+    "x": {
+      "type": "real",
+      "default": 400
+    },
+    "y": {
+      "type": "real",
+      "default": 300
+    },
+    "z": {
+      "type": "real",
+      "default": 0
+    },
+    "content": {
+      "type": "string",
+      "default": "Hello world"
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": "Caveat"
+    },
+    "fontSize": {
+      "type": "int",
+      "default": 72
+    },
+    "color": {
+      "type": "string",
+      "default": ""
+    },
+    "alignment": {
+      "type": "string",
+      "default": "center",
+      "options": [
+        "left",
+        "center",
+        "right"
+      ]
+    },
+    "shadow": {
+      "type": "bool",
+      "default": true
+    }
+  }
+}

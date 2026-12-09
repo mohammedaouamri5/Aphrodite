@@ -1,0 +1,247 @@
+{
+  "key": "clock",
+  "name": "Clock",
+  "icon": "schedule",
+  "version": "1.0.0",
+  "author": "Aphrodite",
+  "description": "Desktop clock widget with multiple styles.",
+  "minShellVersion": "1.0.0",
+  "entry": "ClockWidget.qml",
+  "component": "ClockWidget",
+  "directory": "clock",
+  "qmlPath": "modules/ii/background/widgets/clock/ClockWidget.qml",
+  "category": "built-in",
+  "builtIn": true,
+  "showInMenu": true,
+  "helper": null,
+  "config": {
+    "enable": {
+      "type": "bool",
+      "default": true
+    },
+    "showOnlyWhenLocked": {
+      "type": "bool",
+      "default": false
+    },
+    "placementStrategy": {
+      "type": "string",
+      "default": "leastBusy",
+      "options": [
+        "free",
+        "leastBusy",
+        "mostBusy"
+      ]
+    },
+    "x": {
+      "type": "real",
+      "default": 100
+    },
+    "y": {
+      "type": "real",
+      "default": 100
+    },
+    "z": {
+      "type": "real",
+      "default": 0
+    },
+    "style": {
+      "type": "string",
+      "default": "cookie",
+      "options": [
+        "cookie",
+        "digital",
+        "daily",
+        "pixel"
+      ]
+    },
+    "color": {
+      "type": "string",
+      "default": ""
+    },
+    "styleLocked": {
+      "type": "string",
+      "default": "cookie",
+      "options": [
+        "cookie",
+        "digital",
+        "daily",
+        "pixel"
+      ]
+    },
+    "cookie": {
+      "type": "object",
+      "properties": {
+        "aiStyling": {
+          "type": "bool",
+          "default": false
+        },
+        "sides": {
+          "type": "int",
+          "default": 14
+        },
+        "dialNumberStyle": {
+          "type": "string",
+          "default": "full",
+          "options": [
+            "dots",
+            "numbers",
+            "full",
+            "none"
+          ]
+        },
+        "hourHandStyle": {
+          "type": "string",
+          "default": "fill",
+          "options": [
+            "classic",
+            "fill",
+            "hollow",
+            "hide"
+          ]
+        },
+        "minuteHandStyle": {
+          "type": "string",
+          "default": "medium",
+          "options": [
+            "classic",
+            "thin",
+            "medium",
+            "bold",
+            "hide"
+          ]
+        },
+        "secondHandStyle": {
+          "type": "string",
+          "default": "dot",
+          "options": [
+            "dot",
+            "line",
+            "classic",
+            "hide"
+          ]
+        },
+        "dateStyle": {
+          "type": "string",
+          "default": "bubble",
+          "options": [
+            "border",
+            "rect",
+            "bubble",
+            "hide"
+          ]
+        },
+        "timeIndicators": {
+          "type": "bool",
+          "default": true
+        },
+        "hourMarks": {
+          "type": "bool",
+          "default": false
+        },
+        "dateInClock": {
+          "type": "bool",
+          "default": true
+        },
+        "constantlyRotate": {
+          "type": "bool",
+          "default": false
+        },
+        "useSineCookie": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    "digital": {
+      "type": "object",
+      "properties": {
+        "adaptiveAlignment": {
+          "type": "bool",
+          "default": true
+        },
+        "showDate": {
+          "type": "bool",
+          "default": true
+        },
+        "animateChange": {
+          "type": "bool",
+          "default": true
+        },
+        "vertical": {
+          "type": "bool",
+          "default": false
+        },
+        "font": {
+          "type": "object",
+          "properties": {
+            "family": {
+              "type": "string",
+              "default": "Google Sans Flex"
+            },
+            "weight": {
+              "type": "real",
+              "default": 350
+            },
+            "width": {
+              "type": "real",
+              "default": 100
+            },
+            "size": {
+              "type": "real",
+              "default": 90
+            },
+            "roundness": {
+              "type": "real",
+              "default": 0
+            }
+          }
+        }
+      }
+    },
+    "daily": {
+      "type": "object",
+      "properties": {
+        "variant": {
+          "type": "string",
+          "default": "badge",
+          "options": [
+            "badge",
+            "morning",
+            "script",
+            "bold"
+          ]
+        }
+      }
+    },
+    "pixel": {
+      "type": "object",
+      "properties": {
+        "orientation": {
+          "type": "string",
+          "default": "vertical"
+        }
+      }
+    },
+    "quote": {
+      "type": "object",
+      "properties": {
+        "enable": {
+          "type": "bool",
+          "default": false
+        },
+        "text": {
+          "type": "string",
+          "default": ""
+        },
+        "followClock": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    }
+  },
+  "loader": {
+    "alwaysOnLock": true,
+    "needsWallpaperSafetyTriggered": true
+  }
+}

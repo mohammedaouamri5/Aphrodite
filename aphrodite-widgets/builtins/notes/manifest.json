@@ -1,0 +1,44 @@
+{
+  "key": "notes",
+  "name": "Notes",
+  "icon": "note_stack_add",
+  "version": "1.0.0",
+  "author": "Aphrodite",
+  "description": "Sticky notes widget.",
+  "minShellVersion": "1.0.0",
+  "entry": "NotesWidget.qml",
+  "component": "NotesWidget",
+  "directory": "notes",
+  "qmlPath": "modules/ii/background/widgets/notes/NotesWidget.qml",
+  "category": "built-in",
+  "builtIn": true,
+  "showInMenu": true,
+  "helper": null,
+  "config": {
+    "enable": {
+      "type": "bool",
+      "default": false
+    },
+    "placementStrategy": {
+      "type": "string",
+      "default": "free",
+      "options": [
+        "free",
+        "leastBusy",
+        "mostBusy"
+      ]
+    },
+    "x": {
+      "type": "real",
+      "default": 400
+    },
+    "y": {
+      "type": "real",
+      "default": 100
+    },
+    "z": {
+      "type": "real",
+      "default": 0
+    }
+  }
+}

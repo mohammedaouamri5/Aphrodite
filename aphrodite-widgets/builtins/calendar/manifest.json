@@ -1,0 +1,48 @@
+{
+  "key": "calendar",
+  "name": "Calendar",
+  "icon": "calendar_month",
+  "version": "1.0.0",
+  "author": "Aphrodite",
+  "description": "Calendar widget.",
+  "minShellVersion": "1.0.0",
+  "entry": "CalendarWidget.qml",
+  "component": "CalendarWidget",
+  "directory": "calendar",
+  "qmlPath": "modules/ii/background/widgets/calendar/CalendarWidget.qml",
+  "category": "built-in",
+  "builtIn": true,
+  "showInMenu": true,
+  "helper": null,
+  "config": {
+    "enable": {
+      "type": "bool",
+      "default": false
+    },
+    "placementStrategy": {
+      "type": "string",
+      "default": "free",
+      "options": [
+        "free",
+        "leastBusy",
+        "mostBusy"
+      ]
+    },
+    "x": {
+      "type": "real",
+      "default": 400
+    },
+    "y": {
+      "type": "real",
+      "default": 100
+    },
+    "z": {
+      "type": "real",
+      "default": 0
+    },
+    "sizeMode": {
+      "type": "string",
+      "default": "2x2"
+    }
+  }
+}

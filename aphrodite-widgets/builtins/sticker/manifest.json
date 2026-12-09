@@ -1,0 +1,68 @@
+{
+  "key": "sticker",
+  "name": "Sticker",
+  "icon": "sticker",
+  "version": "1.0.0",
+  "author": "Aphrodite",
+  "description": "Sticker widget.",
+  "minShellVersion": "1.0.0",
+  "entry": "StickerWidget.qml",
+  "component": "StickerWidget",
+  "directory": "images",
+  "qmlPath": "modules/ii/background/widgets/images/StickerWidget.qml",
+  "category": "built-in",
+  "builtIn": true,
+  "showInMenu": true,
+  "helper": null,
+  "config": {
+    "enable": {
+      "type": "bool",
+      "default": false
+    },
+    "items": {
+      "type": "list<var>",
+      "default": []
+    },
+    "placementStrategy": {
+      "type": "string",
+      "default": "free",
+      "options": [
+        "free",
+        "leastBusy",
+        "mostBusy"
+      ]
+    },
+    "x": {
+      "type": "real",
+      "default": 400
+    },
+    "y": {
+      "type": "real",
+      "default": 100
+    },
+    "z": {
+      "type": "real",
+      "default": 0
+    },
+    "path": {
+      "type": "string",
+      "default": ""
+    },
+    "size": {
+      "type": "real",
+      "default": 200
+    },
+    "rotation": {
+      "type": "real",
+      "default": 0
+    },
+    "outlineColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "outlineWidth": {
+      "type": "real",
+      "default": 8
+    }
+  }
+}

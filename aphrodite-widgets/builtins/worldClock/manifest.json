@@ -1,0 +1,65 @@
+{
+  "key": "worldClock",
+  "name": "World Clock",
+  "icon": "public",
+  "version": "1.0.0",
+  "author": "Aphrodite",
+  "description": "World clock widget.",
+  "minShellVersion": "1.0.0",
+  "entry": "WorldClockWidget.qml",
+  "component": "WorldClockWidget",
+  "directory": "worldclock",
+  "qmlPath": "modules/ii/background/widgets/worldclock/WorldClockWidget.qml",
+  "category": "built-in",
+  "builtIn": true,
+  "showInMenu": true,
+  "helper": null,
+  "config": {
+    "enable": {
+      "type": "bool",
+      "default": false
+    },
+    "placementStrategy": {
+      "type": "string",
+      "default": "free",
+      "options": [
+        "free",
+        "leastBusy",
+        "mostBusy"
+      ]
+    },
+    "x": {
+      "type": "real",
+      "default": 400
+    },
+    "y": {
+      "type": "real",
+      "default": 100
+    },
+    "z": {
+      "type": "real",
+      "default": 0
+    },
+    "timezones": {
+      "type": "list<string>",
+      "default": [
+        "Australia/Sydney",
+        "Asia/Tokyo",
+        "Europe/London",
+        "America/New_York"
+      ]
+    },
+    "sizeMode": {
+      "type": "string",
+      "default": "2x2"
+    },
+    "vertical": {
+      "type": "bool",
+      "default": false
+    },
+    "clockCount": {
+      "type": "int",
+      "default": 4
+    }
+  }
+}

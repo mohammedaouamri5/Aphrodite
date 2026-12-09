@@ -1,0 +1,52 @@
+{
+  "key": "weather",
+  "name": "Weather",
+  "icon": "partly_cloudy_day",
+  "version": "1.0.0",
+  "author": "Aphrodite",
+  "description": "Weather widget.",
+  "minShellVersion": "1.0.0",
+  "entry": "WeatherWidget.qml",
+  "component": "WeatherWidget",
+  "directory": "weather",
+  "qmlPath": "modules/ii/background/widgets/weather/WeatherWidget.qml",
+  "category": "built-in",
+  "builtIn": true,
+  "showInMenu": true,
+  "helper": null,
+  "config": {
+    "enable": {
+      "type": "bool",
+      "default": false
+    },
+    "placementStrategy": {
+      "type": "string",
+      "default": "free",
+      "options": [
+        "free",
+        "leastBusy",
+        "mostBusy"
+      ]
+    },
+    "x": {
+      "type": "real",
+      "default": 400
+    },
+    "y": {
+      "type": "real",
+      "default": 100
+    },
+    "z": {
+      "type": "real",
+      "default": 0
+    },
+    "sizeMode": {
+      "type": "string",
+      "default": "1x3"
+    },
+    "expanded": {
+      "type": "bool",
+      "default": false
+    }
+  }
+}

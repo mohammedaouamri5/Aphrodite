@@ -1,0 +1,44 @@
+{
+  "key": "todo",
+  "name": "To-Do",
+  "icon": "add_task",
+  "version": "1.0.0",
+  "author": "Aphrodite",
+  "description": "To-do list widget.",
+  "minShellVersion": "1.0.0",
+  "entry": "TodoWidget.qml",
+  "component": "TodoWidget",
+  "directory": "todo",
+  "qmlPath": "modules/ii/background/widgets/todo/TodoWidget.qml",
+  "category": "built-in",
+  "builtIn": true,
+  "showInMenu": true,
+  "helper": null,
+  "config": {
+    "enable": {
+      "type": "bool",
+      "default": false
+    },
+    "placementStrategy": {
+      "type": "string",
+      "default": "free",
+      "options": [
+        "free",
+        "leastBusy",
+        "mostBusy"
+      ]
+    },
+    "x": {
+      "type": "real",
+      "default": 400
+    },
+    "y": {
+      "type": "real",
+      "default": 100
+    },
+    "z": {
+      "type": "real",
+      "default": 0
+    }
+  }
+}

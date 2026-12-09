@@ -1,0 +1,48 @@
+{
+  "key": "timers",
+  "name": "Timers",
+  "icon": "timer",
+  "version": "1.0.0",
+  "author": "Aphrodite",
+  "description": "Timers widget.",
+  "minShellVersion": "1.0.0",
+  "entry": "TimerWidget.qml",
+  "component": "TimerWidget",
+  "directory": "timers",
+  "qmlPath": "modules/ii/background/widgets/timers/TimerWidget.qml",
+  "category": "built-in",
+  "builtIn": true,
+  "showInMenu": true,
+  "helper": null,
+  "config": {
+    "enable": {
+      "type": "bool",
+      "default": false
+    },
+    "placementStrategy": {
+      "type": "string",
+      "default": "free",
+      "options": [
+        "free",
+        "leastBusy",
+        "mostBusy"
+      ]
+    },
+    "x": {
+      "type": "real",
+      "default": 400
+    },
+    "y": {
+      "type": "real",
+      "default": 100
+    },
+    "z": {
+      "type": "real",
+      "default": 0
+    },
+    "vertical": {
+      "type": "bool",
+      "default": false
+    }
+  }
+}

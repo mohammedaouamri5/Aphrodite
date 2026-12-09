@@ -1,0 +1,48 @@
+{
+  "key": "resources",
+  "name": "Resources",
+  "icon": "monitor_heart",
+  "version": "1.0.0",
+  "author": "Aphrodite",
+  "description": "System resources widget.",
+  "minShellVersion": "1.0.0",
+  "entry": "ResourcesWidget.qml",
+  "component": "ResourcesWidget",
+  "directory": "resources",
+  "qmlPath": "modules/ii/background/widgets/resources/ResourcesWidget.qml",
+  "category": "built-in",
+  "builtIn": true,
+  "showInMenu": true,
+  "helper": null,
+  "config": {
+    "enable": {
+      "type": "bool",
+      "default": false
+    },
+    "placementStrategy": {
+      "type": "string",
+      "default": "free",
+      "options": [
+        "free",
+        "leastBusy",
+        "mostBusy"
+      ]
+    },
+    "x": {
+      "type": "real",
+      "default": 400
+    },
+    "y": {
+      "type": "real",
+      "default": 100
+    },
+    "z": {
+      "type": "real",
+      "default": 0
+    },
+    "vertical": {
+      "type": "bool",
+      "default": false
+    }
+  }
+}

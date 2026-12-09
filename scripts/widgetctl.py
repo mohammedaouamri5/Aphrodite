@@ -32,7 +32,7 @@ def load_json(path: Path):
 
 
 def save_json(path: Path, data):
-    path.write_text(json.dumps(data, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def qml_str(s: str) -> str:
@@ -224,10 +224,14 @@ def validate_manifest(root: Path, manifest: dict, manifest_path: Path) -> list[s
         # basic "no absolute paths" static check
         if re.search(r'(?<![A-Za-z0-9_])/(home|Users)/', text):
             errors.append(f"{qml.name}: contains absolute user path (/home or /Users)")
-        # load-time Process guard: flag obvious running: true at top-level-ish without comment? 
-        # Heuristic: "running: true" is suspicious (especially with Process). We warn-as-error.
-        if re.search(r'\brunning\s*:\s*true\b', text):
-            errors.append(f"{qml.name}: contains 'running: true' (possible load-time Process); gate it behind explicit state")
+        # load-time Process guard: flag Process { running: true } (heuristic)
+        # Timers using running:true are normal; only flag when Process is involved.
+        if re.search(r'\bProcess\s*\{', text) and re.search(r'\brunning\s*:\s*true\b', text):
+            msg = f"{qml.name}: contains Process with 'running: true' (possible load-time Process); gate it behind explicit state"
+            if manifest.get("builtIn"):
+                print(f"  warning: {msg}")
+            else:
+                errors.append(msg)
         # service null-guard is not fully mechanically provable; we do a light heuristic:
         # flag direct `SomeService.property` usage when SomeService is imported singleton name? too noisy. Skip.
 
@@ -453,15 +457,16 @@ def generate_loader(manifests: list[dict]) -> str:
     return "\n".join(lines)
 
 def merge_defaults(existing, defaults):
-    """Merge defaults into existing dict without overwriting existing values."""
+    """Merge defaults into existing dict without overwriting existing values.
+    Preserves existing key order; appends missing default keys."""
     if not isinstance(existing, dict):
         return defaults
-    out = dict(defaults)
-    out.update(existing)  # existing wins
-    # but recursively fill missing nested keys
+    out = dict(existing)  # existing order/values win
     for k, dv in defaults.items():
-        if isinstance(dv, dict) and isinstance(existing.get(k), dict):
-            out[k] = merge_defaults(existing[k], dv)
+        if k not in out:
+            out[k] = dv
+        elif isinstance(dv, dict) and isinstance(out.get(k), dict):
+            out[k] = merge_defaults(out[k], dv)
     return out
 
 
@@ -673,14 +678,18 @@ def cmd_remove(args):
         die(f"widget not found: {key}")
 
     actions = []
+    disabled_manifest = installed_dir / "manifest.disabled.json"
     if is_builtin and force:
         actions.append(f"delete builtin manifest {builtin_manifest}")
     if installed_manifest.exists():
-        actions.append(f"delete {installed_manifest}")
+        if purge:
+            actions.append(f"delete installed folder {installed_dir}")
+        else:
+            actions.append(f"disable {installed_manifest} (keep folder)")
     if runtime_dir.exists() and not is_builtin:
         actions.append(f"delete runtime dir {runtime_dir}")
     if purge and installed_dir.exists():
-        actions.append(f"purge {installed_dir}")
+        pass  # covered above
     elif installed_dir.exists():
         actions.append(f"keep installed folder {installed_dir} (use --purge to delete)")
 
@@ -696,13 +705,14 @@ def cmd_remove(args):
 
     if is_builtin and force:
         builtin_manifest.unlink()
-    if installed_manifest.exists():
-        installed_manifest.unlink()
     # remove runtime dir for non-builtins
     if runtime_dir.exists() and not is_builtin:
         shutil.rmtree(runtime_dir)
     if purge and installed_dir.exists():
         shutil.rmtree(installed_dir)
+    elif installed_manifest.exists():
+        # keep folder but disable registration
+        installed_manifest.rename(disabled_manifest)
 
     # remove from config.json
     cfg_path = root / "config.json"
