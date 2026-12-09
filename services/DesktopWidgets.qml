@@ -2,39 +2,28 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import qs.modules.common
 
 Singleton {
     id: root
 
-    readonly property var catalog: [
-        { key: "clock",       icon: "schedule",          name: Translation.tr("Clock") },
-        { key: "weather",     icon: "partly_cloudy_day", name: Translation.tr("Weather") },
-        { key: "calendar",    icon: "calendar_month",    name: Translation.tr("Calendar") },
-        { key: "worldClock",  icon: "public",            name: Translation.tr("World Clock") },
-        { key: "media",       icon: "music_note",        name: Translation.tr("Media") },
-        { key: "visualizer",  icon: "graphic_eq",        name: Translation.tr("Visualizer") },
-        { key: "resources",   icon: "monitor_heart",     name: Translation.tr("Resources") },
-        { key: "userCard",    icon: "person",            name: Translation.tr("User Card") },
-        { key: "todo",        icon: "add_task",          name: Translation.tr("To-Do") },
-        { key: "notes",       icon: "note_stack_add",    name: Translation.tr("Notes") },
-        { key: "timers",      icon: "timer",             name: Translation.tr("Timers") },
-        { key: "images",      icon: "photo_library",     name: Translation.tr("Image Converter") },
-        { key: "customImage", icon: "image",             name: Translation.tr("Custom Image") },
-        { key: "imageCard",   icon: "photo_size_select_large", name: Translation.tr("Image Card") },
-        { key: "sticker",     icon: "sticker",           name: Translation.tr("Sticker") }
-    ]
+    // Generated source of truth: modules/ii/background/widgets/registry.json
+    // (regenerated from per-widget manifests by scripts/widgets.sh)
+    property var catalog: []
 
-    readonly property var hidden: Array.from(Config.options.background.widgets.menuHidden)
-    readonly property var menuItems: catalog.filter(w => !hidden.includes(w.key))
+    readonly property var hidden: Array.from(Config.options.background.widgets.menuHidden ?? [])
+    readonly property var menuItems: catalog.filter(w => w.showInMenu !== false && !hidden.includes(w.key))
     readonly property int enabledCount: catalog.filter(w => isEnabled(w.key)).length
 
     function isEnabled(key) {
-        return Config.options.background.widgets[key].enable;
+        const w = Config.options.background.widgets[key];
+        return w?.enable ?? false;
     }
 
     function setEnabled(key, value) {
-        Config.options.background.widgets[key].enable = value;
+        const w = Config.options.background.widgets[key];
+        if (w) w.enable = value;
     }
 
     function isStarred(key) {
@@ -49,5 +38,36 @@ Singleton {
 
     function toggleStar(key) {
         setStarred(key, !isStarred(key));
+    }
+
+    function reload() {
+        registryFile.reload();
+    }
+
+    Component.onCompleted: reload()
+
+    FileView {
+        id: registryFile
+        path: Directories.shellConfig + "/modules/ii/background/widgets/registry.json"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            try {
+                const data = JSON.parse(registryFile.text());
+                const widgets = Array.isArray(data?.widgets) ? data.widgets : [];
+                root.catalog = widgets.map(w => ({
+                    key: w.key,
+                    icon: w.icon ?? "widgets",
+                    name: Translation.tr(w.name ?? w.key),
+                    showInMenu: w.showInMenu !== false,
+                    builtIn: !!w.builtIn
+                }));
+            } catch (e) {
+                console.warn("[DesktopWidgets] Failed to read widget registry:", e);
+            }
+        }
+        onLoadFailed: (error) => {
+            console.warn("[DesktopWidgets] Failed to load widget registry:", error);
+        }
     }
 }

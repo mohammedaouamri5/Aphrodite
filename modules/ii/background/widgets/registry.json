@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "generatedBy": "scripts/widgets.sh",
+  "widgets": [
+    {
+      "key": "clock",
+      "name": "Clock",
+      "icon": "schedule",
+      "entry": "ClockWidget.qml",
+      "directory": "clock",
+      "component": "ClockWidget",
+      "builtIn": true,
+      "showInMenu": true
+    },
+    {
+      "key": "weather",
+      "name": "Weather",
+      "icon": "partly_cloudy_day",
+      "entry": "WeatherWidget.qml",
+      "directory": "weather",
+      "component": "WeatherWidget",
+      "builtIn": true,
+      "showInMenu": true
+    },
+    {
+      "key": "calendar",
+      "name": "Calendar",
+      "icon": "calendar_month",
+      "entry": "CalendarWidget.qml",
+      "directory": "calendar",
+      "component": "CalendarWidget",
+      "builtIn": true,
+      "showInMenu": true
+    },
+    {
+      "key": "worldClock",
+      "name": "World Clock",
+      "icon": "public",
+      "entry": "WorldClockWidget.qml",
+      "directory": "worldclock",
+      "component": "WorldClockWidget",
+      "builtIn": true,
+      "showInMenu": true
+    },
+    {
+      "key": "media",
+      "name": "Media",
+      "icon": "music_note",
+      "entry": "MediaWidget.qml",
+      "directory": "media",
+      "component": "MediaWidget",
+      "builtIn": true,
+      "showInMenu": true
+    },
+    {
+      "key": "visualizer",
+      "name": "Visualizer",
+      "icon": "graphic_eq",
+      "entry": "VisualizerWidget.qml",
+      "directory": "visualizer",
+      "component": "VisualizerWidget",
+      "builtIn": true,
+      "showInMenu": true
+    },
+    {
+      "key": "resources",
+      "name": "Resources",
+      "icon": "monitor_heart",
+      "entry": "ResourcesWidget.qml",
+      "directory": "resources",
+      "component": "ResourcesWidget",
+      "builtIn": true,
+      "showInMenu": true
+    },
+    {
+      "key": "userCard",
+      "name": "User Card",
+      "icon": "person",
+      "entry": "UserCardWidget.qml",
+      "directory": "usercard",
+      "component": "UserCardWidget",
+      "builtIn": true,
+      "showInMenu": true
+    },
+    {
+      "key": "todo",
+      "name": "To-Do",
+      "icon": "add_task",
+      "entry": "TodoWidget.qml",
+      "directory": "todo",
+      "component": "TodoWidget",
+      "builtIn": true,
+      "showInMenu": true
+    },
+    {
+      "key": "notes",
+      "name": "Notes",
+      "icon": "note_stack_add",
+      "entry": "NotesWidget.qml",
+      "directory": "notes",
+      "component": "NotesWidget",
+      "builtIn": true,
+      "showInMenu": true
+    },
+    {
+      "key": "timers",
+      "name": "Timers",
+      "icon": "timer",
+      "entry": "TimersWidget.qml",
+      "directory": "timers",
+      "component": "TimersWidget",
+      "builtIn": true,
+      "showInMenu": true
+    },
+    {
+      "key": "images",
+      "name": "Image Converter",
+      "icon": "photo_library",
+      "entry": "ImageConverterWidget.qml",
+      "directory": "images",
+      "component": "ImageConverterWidget",
+      "builtIn": true,
+      "showInMenu": true
+    },
+    {
+      "key": "customImage",
+      "name": "Custom Image",
+      "icon": "image",
+      "entry": "CustomImage.qml",
+      "directory": "images",
+      "component": "CustomImage",
+      "builtIn": true,
+      "showInMenu": true
+    },
+    {
+      "key": "imageCard",
+      "name": "Image Card",
+      "icon": "photo_size_select_large",
+      "entry": "ImageCardWidget.qml",
+      "directory": "images",
+      "component": "ImageCardWidget",
+      "builtIn": true,
+      "showInMenu": true
+    },
+    {
+      "key": "sticker",
+      "name": "Sticker",
+      "icon": "sticker",
+      "entry": "StickerWidget.qml",
+      "directory": "images",
+      "component": "StickerWidget",
+      "builtIn": true,
+      "showInMenu": true
+    },
+    {
+      "key": "customText",
+      "name": "Custom Text",
+      "icon": "text_fields",
+      "entry": "CustomTextWidget.qml",
+      "directory": "customtext",
+      "component": "CustomTextWidget",
+      "builtIn": true,
+      "showInMenu": true
+    }
+  ]
+}
