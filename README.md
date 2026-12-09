@@ -92,13 +92,7 @@ To load Aphrodite by default, edit:
 ~/.config/hypr/hyprland/variables.lua
 ```
 
-And change this line:
-
-```lua
-hl.env("qsConfig", "ii")
-```
-
-to:
+and make sure this line reads:
 
 ```lua
 hl.env("qsConfig", "Aphrodite")
