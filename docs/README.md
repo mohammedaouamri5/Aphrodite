@@ -4,7 +4,8 @@ Short guides for changing the shell without hunting through the codebase.
 
 | Guide | What it explains |
 |---|---|
-| [desktop-widgets.md](desktop-widgets.md) | Add a widget that floats on top of the wallpaper (the "just sits there" widgets). Includes a complete copy-paste example. |
+| [background-widgets-quickstart.md](background-widgets-quickstart.md) | **Recommended.** Create/install a background widget using the manifest + `make install` flow. |
+| [desktop-widgets.md](desktop-widgets.md) | Add a widget that floats on top of the wallpaper (manual/reference wiring details). |
 | [custom-services.md](custom-services.md) | Add a singleton service: JSON persistence, timers, process calls, and how to use it from QML. |
 | [settings-pages.md](settings-pages.md) | Add a control to an existing settings page, or a whole new page, and make Settings search find it. |
 | [shortcuts.md](shortcuts.md) | Edit Hyprland keybinds from Settings, and link Aphrodite's `hypr/` files into your Hyprland config. |
@@ -19,4 +20,4 @@ Ready-to-copy starting points live in [templates/](templates/):
 - `HelloWorldConfig.qml` — a settings page for that widget
 - `ConfigSnippet.qml` — the default block to paste into `modules/common/Config.qml`
 
-If you are in a hurry: follow [desktop-widgets.md](desktop-widgets.md) step by step. It lists the exact six files to touch and the three strings that must match.
+If you are in a hurry: follow [background-widgets-quickstart.md](background-widgets-quickstart.md). For the full contract and do/don't rules, see [../aphrodite-widgets/README.md](../aphrodite-widgets/README.md).
