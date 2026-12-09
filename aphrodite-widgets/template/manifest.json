@@ -1,0 +1,42 @@
+{
+  "key": "myWidget",
+  "name": "My Widget",
+  "icon": "widgets",
+  "version": "0.1.0",
+  "author": "Your Name",
+  "description": "A starter background widget. Replace this with your own.",
+  "minShellVersion": "1.0.0",
+  "entry": "MyWidget.qml",
+  "category": "custom",
+  "builtIn": false,
+  "showInMenu": true,
+  "helper": null,
+  "config": {
+    "enable": {
+      "type": "bool",
+      "default": false
+    },
+    "placementStrategy": {
+      "type": "string",
+      "default": "free",
+      "options": ["free", "leastBusy", "mostBusy"]
+    },
+    "x": {
+      "type": "real",
+      "default": 400
+    },
+    "y": {
+      "type": "real",
+      "default": 100
+    },
+    "z": {
+      "type": "real",
+      "default": 0
+    },
+    "message": {
+      "type": "string",
+      "default": "Hello from My Widget",
+      "description": "Example custom config field."
+    }
+  }
+}
