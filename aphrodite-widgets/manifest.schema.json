@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aphrodite.local/schemas/background-widget-manifest.json",
+  "title": "Aphrodite background widget manifest",
+  "description": "Single source of truth for an Aphrodite background widget. scripts/widgets.sh reads this to generate the registry and QML/JSON touchpoints.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "key",
+    "name",
+    "icon",
+    "version",
+    "author",
+    "description",
+    "minShellVersion",
+    "entry",
+    "builtIn",
+    "config"
+  ],
+  "properties": {
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z][a-zA-Z0-9]*$",
+      "description": "Unique camelCase config key. Must match configEntryName in the QML entry."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable name shown in Settings."
+    },
+    "icon": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Material Symbols icon name."
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Widget version (semver recommended)."
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "minShellVersion": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Minimum Aphrodite shell version required by this widget."
+    },
+    "entry": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_./-]*\\.qml$",
+      "description": "Entry QML file relative to the widget folder."
+    },
+    "category": {
+      "type": "string",
+      "description": "Optional category label (e.g. productivity, media, system)."
+    },
+    "builtIn": {
+      "type": "boolean",
+      "description": "true for widgets shipped with Aphrodite, false for external/installed widgets."
+    },
+    "showInMenu": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the widget appears in the Settings widgets grid by default."
+    },
+    "helper": {
+      "description": "Optional helper binary. verify-compatibility checks it exists and is executable.",
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "path"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Executable path relative to the widget folder."
+            },
+            "build": {
+              "type": "string",
+              "description": "Optional build command, run from the widget folder."
+            }
+          }
+        }
+      ]
+    },
+    "config": {
+      "type": "object",
+      "description": "Config schema/defaults. Generated into Config.qml and config.json. Must include enable, placementStrategy, x, y, z.",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/configProperty" },
+      "required": ["enable", "placementStrategy", "x", "y", "z"],
+      "properties": {
+        "enable": { "$ref": "#/$defs/configProperty" },
+        "placementStrategy": { "$ref": "#/$defs/configProperty" },
+        "x": { "$ref": "#/$defs/configProperty" },
+        "y": { "$ref": "#/$defs/configProperty" },
+        "z": { "$ref": "#/$defs/configProperty" }
+      }
+    }
+  },
+  "$defs": {
+    "configProperty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "default"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["bool", "string", "int", "real", "list<string>", "list<var>", "object"]
+        },
+        "default": {
+          "description": "Default value. For type=object this is ignored; use properties."
+        },
+        "properties": {
+          "type": "object",
+          "description": "Nested properties when type=object.",
+          "additionalProperties": { "$ref": "#/$defs/configProperty" }
+        },
+        "description": { "type": "string" },
+        "options": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Optional enum of allowed string values (documentation/validation hint)."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "object" } } },
+          "then": { "required": ["type", "properties"] }
+        }
+      ]
+    }
+  }
+}
