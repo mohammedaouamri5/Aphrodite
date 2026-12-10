@@ -1,13 +1,9 @@
-
-
-
-
 <div align="center">
 
-# 💠 end4-pC
+# 💠 Aphrodite
 
-**A personal fork of [illogical-impulse](https://github.com/end-4/dots-hyprland) by [@end-4](https://github.com/end-4)**  
-Customized and maintained by **pctrade**
+**A complete Quickshell desktop shell — one self-contained config for your whole desktop.**  
+Built and maintained by **[@mohammedaouamri5](https://github.com/mohammedaouamri5)**
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
@@ -15,22 +11,9 @@ Customized and maintained by **pctrade**
 
 ---
 
-> **Aphrodite** is this fork's unified source of truth: settings, scripts, user
-> data and assets all live in this directory. See [APHRODITE.md](APHRODITE.md)
-> for the layout and [outputs-map.md](outputs-map.md) for the external files
-> the scripts still write to.
-
----
-
-## 🎬 Showcase
-
-<p align="center">
-  <a href="https://www.youtube.com/watch?v=o0Vsh7eVchs">
-    <img src="https://img.youtube.com/vi/o0Vsh7eVchs/maxresdefault.jpg" alt="Material 3 Expressive x Linux" width="85%" style="border-radius: 12px; box-shadow: 0px 10px 30px rgba(0,0,0,0.5);"/>
-  </a>
-</p>
-
-</div>
+> **Aphrodite** keeps its settings, scripts, user data and assets in a single
+> directory. See [APHRODITE.md](APHRODITE.md) for the layout and
+> [outputs-map.md](outputs-map.md) for the external files the scripts write to.
 
 ---
 
@@ -49,54 +32,80 @@ Customized and maintained by **pctrade**
 
 ---
 
-## 🎨 Community Presets
+## ✨ What's inside
 
-Share your whole desktop with one button, or try someone else's in a click.
+Aphrodite is a single, self-contained QML shell. Everything lives in this
+directory — there is no separate dotfiles repo to sync.
 
-**[end4-pCpresets](https://github.com/pctrade/end4-pCpresets)** is the community gallery for this shell. Open **Dashboard → Presets**, pick a preset and press **Download** to try it or **Install** to keep it. Made your own? Press **Upload**, choose a screenshot and it is sent for you with one click. The first time, a terminal opens to install the [GitHub CLI](https://cli.github.com) (`gh`) and sign you in, which takes a minute. If you skip that, the shell opens a GitHub page where you drag the folder in instead. Changed your mind? **Remove from gallery** takes your own preset back out.
+- **Bar & panels** — a configurable status bar with workspaces, media, system
+  status and flyouts.
+- **Launcher** — app search, calculator, keybind reference and quick actions.
+- **Desktop widgets** — background widgets that sit on the wallpaper, managed
+  from Settings and installable from manifests.
+- **Settings UI** — a live settings panel that reads and writes one
+  `config.json` file.
+- **Theming** — automatic color schemes generated from your wallpaper, plus
+  named schemes and presets.
+- **AI assistant** — a sidebar assistant with configurable models, prompts and
+  tools.
+- **Extras** — lyrics, online wallpapers, media controls, notifications, and a
+  bundled Hyprland config with editable keybinds.
+- **Translations** — community-maintained language catalogs.
 
-- 🔒 **Private by design:** nothing is collected from you. The shell only reads public files from GitHub.
-- 🧹 **Clean exports:** personal paths, keys and commands are removed before anything is shared.
-- ✅ **Every preset is checked** automatically. First-time authors are reviewed by hand, and trusted authors are merged automatically once the check passes.
-- 👤 **Yours stays yours:** only the person who shared a preset can change or remove it.
+---
 
-[Browse the gallery](https://github.com/pctrade/end4-pCpresets) · [How to share yours](https://github.com/pctrade/end4-pCpresets#share-your-preset)
+## 🎨 Presets
+
+Save your whole desktop as a preset with one button, or try someone else's in a
+click. Open **Dashboard → Presets**, pick a preset and press **Download** to try
+it or **Install** to keep it. Made your own? Press **Upload**, choose a
+screenshot and it is sent for you in one click. Changed your mind? **Remove from
+gallery** takes your own preset back out.
+
+- 🔒 **Private by design:** nothing is collected from you — only public files are
+  read.
+- 🧹 **Clean exports:** personal paths, keys and commands are removed before
+  anything is shared.
+- ✅ **Every preset is checked** automatically before it is listed.
+- 👤 **Yours stays yours:** only the person who shared a preset can change or
+  remove it.
 
 ---
 
 ## ⚡ Installation
 
 > [!NOTE]
-> This fork manages its own configuration folder independently — it does **not** overwrite or modify any existing setup. However, it does require [illogical-impulse](https://github.com/end-4/dots-hyprland) to be installed and running.
+> Aphrodite is a standalone Quickshell configuration. It does **not** overwrite
+> any existing setup — it lives in its own folder and runs as its own shell.
 
 ```bash
 cd ~/.config/quickshell/
-git clone https://github.com/pctrade/end4-pC.git
-killall qs 2>/dev/null; qs -c end4-pC > /dev/null 2>&1 & disown
+git clone https://github.com/mohammedaouamri5/Aphrodite.git
+killall qs 2>/dev/null; qs -c Aphrodite > /dev/null 2>&1 & disown
 ```
 
 ### 🔧 Set as your default shell (optional)
 
-If you like it and want it to load by default instead of `ii`, edit:
+To load Aphrodite by default, edit:
 
 ```bash
 ~/.config/hypr/hyprland/variables.lua
 ```
 
-And change this line:
+and make sure this line reads:
 
 ```lua
-hl.env("qsConfig", "ii")
-```
-
-to:
-
-```lua
-hl.env("qsConfig", "end4-pC")
+hl.env("qsConfig", "Aphrodite")
 ```
 
 > [!TIP]
 > After saving, restart Hyprland or run `hyprctl reload` to apply the change.
+
+### 🖥️ Hyprland config
+
+Aphrodite ships a complete Hyprland config tree under `hypr/`. To use it, make
+`~/.config/hypr` point at `Aphrodite/hypr/` (see [APHRODITE.md](APHRODITE.md)
+for the exact steps).
 
 ---
 
@@ -112,6 +121,22 @@ hl.bind("SUPER + escape", hl.dsp.global("quickshell:settingsToggle"), {descripti
 
 ---
 
+## 🛠️ Developer docs
+
+Want to add your own widget, service or settings control? Start at
+[docs/README.md](docs/README.md). It has step-by-step guides and copy-paste
+templates for:
+
+- a desktop widget that sits on top of the wallpaper,
+- a singleton service backed by JSON / timers / commands,
+- a settings page or a single new control.
+
+See also [APHRODITE.md](APHRODITE.md) for the source-of-truth layout and the
+path rules, and [outputs-map.md](outputs-map.md) for the external files the
+scripts generate.
+
+---
+
 ## ❓ FAQ
 
 ### How do I see my keybinds?
@@ -124,14 +149,10 @@ It doesn't need one — the launcher already does that job. Open the launcher (`
 
 ---
 
-## 🙏 Credits
+## 📄 License
 
-Huge thanks to the people who made this possible:
-
-- **[@end-4](https://github.com/end-4)** — for creating the original [dots-hyprland](https://github.com/end-4/dots-hyprland) / illogical-impulse shell. An absolute masterpiece of a dotfiles project 🫡
-- **[@gh0stzk](https://github.com/gh0stzk)** — for providing the weather API integration that made the weather widget possible 🙌
-- **[@StarS2112](https://github.com/StarS2112)** — for showcasing this fork 🙌
-- **[@simeulinuxkaliaiwr](https://github.com/simeulinuxkaliaiwr)** — for some shader transitions 🎨
+Aphrodite is free software, released under the **GNU General Public License
+v3.0**. See [LICENSE](LICENSE) for the full text.
 
 ---
 
